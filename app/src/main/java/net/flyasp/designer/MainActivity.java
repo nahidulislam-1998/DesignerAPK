@@ -84,7 +84,8 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
-            loadFreshSite();
+            if (errorOverlay != null) errorOverlay.setVisibility(View.GONE);
+            webView.loadUrl(SITE_URL);
         }
     }
 
@@ -92,8 +93,7 @@ public class MainActivity extends AppCompatActivity {
         if (errorOverlay != null) errorOverlay.setVisibility(View.GONE);
         if (webView != null) {
             webView.clearCache(true);
-            String freshUrl = SITE_URL + "/?app_v=" + System.currentTimeMillis();
-            webView.loadUrl(freshUrl);
+            webView.loadUrl(SITE_URL);
         }
     }
 
